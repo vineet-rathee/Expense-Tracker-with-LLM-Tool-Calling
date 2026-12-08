@@ -1,7 +1,9 @@
 require("dotenv").config();
-const app=require("./src/app");
-const mongoose=require("./src/configs/mongoose");
+const app = require("./src/app");
+require("./src/mongoose");
 
-app.listen(process.env.PORT,()=>{
-    console.log("server is running");
-})
+const PORT = process.env.PORT || 3000;
+
+app.listen(PORT, () => {
+    console.log(`Server is running on port ${PORT}`);
+});
